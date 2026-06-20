@@ -1,0 +1,58 @@
+* {
+  margin: 2px; /*this visually separate visual section on the webpage*/
+}
+body {
+  color: white;
+  font-size: larger;
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  background-color: blue;
+}
+.sidenav {
+  background-color: aqua;
+}
+.article {
+  background-color: chartreuse;
+}
+.aside {
+  background-color: yellow;
+}
+.footer {
+  background-color: blueviolet;
+}
+.main {
+  display: flex;
+  flex: 1; /*This as well helps to push the footer down by telling the browser to give it all available spaces*/
+} /*give all the remaining space to me  */
+.sidenav,
+.aside {
+  flex: 1 1 5rem;
+  /*flex: grow shrink basis;
+  flex-basis: Start this item at 5rem width (or height in column layout);
+   Give everyone a starting size (flex-basis)
+ Distribute extra space (flex-grow)
+Reduce size if needed (flex-shrink)*/
+}
+.article {
+  flex: 3 3;
+}
+.header,
+.footer {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+.sidenav,
+.article,
+.aside {
+  padding-top: 3rem;
+}
+@media all and (max-width:540px){
+    .main{flex-direction: column;}
+}
+
+/*@media all and (max-width:540px)----- Apply the styles inside ONLY when the screen is 540px wide or smaller
+When the screen becomes 540px or smaller, change the layout of .main so that its children stack vertically instead of horizontally.*/
